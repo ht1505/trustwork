@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================
+   TrustWork — Global Styles
+   ============================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0F1117;
+  color: #f1f5f9;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F1117;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2d3a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3d4a;
+}
+
+/* =============================================
+   Landing Page — CSS-only Milestone Animation
+   ============================================= */
+
+.milestone-demo {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 0;
+}
+
+.milestone-card-demo {
+  width: 180px;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: #1A1D27;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.milestone-card-demo::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Card 1: ESCROWED -> cycling */
+.milestone-card-demo:nth-child(1)::before {
+  background: #6366F1;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.milestone-card-demo:nth-child(1) .card-status {
+  animation: statusCycleOne 9s ease-in-out infinite;
+}
+
+/* Card 2: SUBMITTED -> cycling (delayed) */
+.milestone-card-demo:nth-child(2)::before {
+  background: #F59E0B;
+  animation: shimmer 3s ease-in-out 3s infinite;
+}
+
+.milestone-card-demo:nth-child(2) .card-status {
+  animation: statusCycleTwo 9s ease-in-out infinite;
+}
+
+/* Card 3: RELEASED -> cycling (delayed more) */
+.milestone-card-demo:nth-child(3)::before {
+  background: #10B981;
+  animation: shimmer 3s ease-in-out 6s infinite;
+}
+
+.milestone-card-demo:nth-child(3) .card-status {
+  animation: statusCycleThree 9s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; transform: scaleX(0.3); transform-origin: left; }
+  50% { opacity: 1; transform: scaleX(1); transform-origin: left; }
+}
+
+@keyframes statusCycleOne {
+  0%, 30% { color: #6366F1; }
+  33%, 63% { color: #F59E0B; }
+  66%, 100% { color: #10B981; }
+}
+
+@keyframes statusCycleTwo {
+  0%, 30% { color: #F59E0B; }
+  33%, 63% { color: #10B981; }
+  66%, 100% { color: #6366F1; }
+}
+
+@keyframes statusCycleThree {
+  0%, 30% { color: #10B981; }
+  33%, 63% { color: #6366F1; }
+  66%, 100% { color: #F59E0B; }
+}
+
+/* Connector line between milestone cards */
+.milestone-connector {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.3), rgba(99, 102, 241, 0.8));
+  align-self: center;
+  margin-top: 1rem;
+  animation: connectorPulse 2s ease-in-out infinite;
+}
+
+@keyframes connectorPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Glow effect for cards */
+.glow-indigo {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+}
+
+/* Timeline vertical line */
+.timeline-line {
+  position: absolute;
+  left: 23px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, #6366F1 0%, rgba(99, 102, 241, 0.1) 100%);
+}
+
+/* Button loading spinner */
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #6366F1 0%, #818CF8 50%, #10B981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Focus ring */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+}
